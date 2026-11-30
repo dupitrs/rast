@@ -56,7 +56,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Lexend+Deca:wght@400..800&family=Karla:wght@400..800&display=swap" rel="stylesheet" />
   <script src="/js/viewport.js?v=7ff81bba2dff"></script>
-  <link rel="stylesheet" href="/css/styles.css?v=b6780731f848" />
+  <link rel="stylesheet" href="/css/styles.css?v=fbee49536908" />
   <style>
     /* Case-study page - reuses the site's tokens, buttons and type from styles.css */
     .cs-nav { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; justify-content: space-between;
@@ -64,6 +64,7 @@
     .cs-nav .brand { display: inline-flex; align-items: flex-start; gap: 5px; font-family: var(--font-display); font-weight: 700; font-size: 22px; letter-spacing: -.02em; }
     .cs-back { font-family: var(--font-sans); font-size: 13px; color: var(--ink-dim); letter-spacing: .04em; }
     .cs-back:hover { color: var(--accent); }
+    .cs-nav__links { display: flex; align-items: center; gap: 22px; }
     .cs-hero { padding: clamp(56px, 9vw, 120px) 0 clamp(28px, 4vw, 50px); }
     .cs-title { font-family: var(--font-display); font-weight: 700; letter-spacing: -.03em; line-height: 1.02;
       font-size: clamp(40px, 8vw, 104px); margin: 14px 0 22px; }
@@ -123,13 +124,12 @@
   <noscript><style>#veil { display: none; }</style></noscript>
   <nav class="cs-nav">
     <a href="/" class="brand"><span class="brand__word">rast</span><span class="brand__dot" aria-hidden="true"></span></a>
-    <a href="/en/darbi/brivpratigais-darbs" lang="en" hreflang="en">EN</a><a href="/#work" class="cs-back">← Visi darbi</a>
+    <div class="cs-nav__links"><a href="/en/darbi/brivpratigais-darbs" lang="en" hreflang="en" class="cs-back">EN</a><a href="/#work" class="cs-back">← Visi darbi</a></div>
   </nav>
 
   <main>
     <header class="cs-hero">
       <div class="container">
-        <p class="eyebrow"><span class="dot"></span> Projekts</p>
         <h1 class="cs-title">Brīvprātīgais darbs</h1>
         <div class="cs-meta">
           <span>Joma: <b>Brīvprātīgā darba platforma</b></span>
@@ -192,7 +192,7 @@
 
     <section class="cs-cta">
       <div class="container">
-        <h2>Gribi līdzīgu sistēmu?<span class="accent">.</span></h2>
+        <h2>Gribi līdzīgu sistēmu?</h2>
         <div class="row">
           <a href="/?project=1" class="btn btn--solid"><span>Sākt projektu</span> <i class="btn__arrow">→</i></a>
           <a href="/#work" class="btn btn--ghost"><span>Citi darbi</span></a>

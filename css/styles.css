@@ -660,7 +660,7 @@ ul, ol { list-style: none; }
 .work__card--s4 { grid-area: 2 / 18 / 3 / 25; }
 
 .work__fill { background-color: var(--surface); background-repeat: no-repeat; }
-.work__fill::after { content: ""; position: absolute; inset: 0; background: rgba(var(--bg-rgb), .22); }
+.work__fill::after { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(to top, rgba(var(--bg-rgb),.97), rgba(var(--bg-rgb),.9) 34%, rgba(var(--bg-rgb),.22) 66%); }
 .work__fill--1 { background-image: url('../assets/zuitins/ir-telefons.webp'); background-size: cover; background-position: center top; }
 .work__fill--2 { background-image: url('../assets/work-brivpratigais.webp'); background-size: auto 330%; background-position: 100% 14%; }
 
