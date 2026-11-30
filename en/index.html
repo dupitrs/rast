@@ -59,8 +59,8 @@
         { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Website development" } },
         { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Website redesign" } },
         { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Online store development" } },
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Systems and tools for business" } },
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "SEO - Google visibility" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Systems and tools for your business" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Visibility in Google search (SEO)" } },
         { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Logo and visual identity" } },
         { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Care and support" } }
       ]
@@ -134,9 +134,7 @@
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <!-- v3: lapa ielādējas ar divām saimēm — Bricolage Grotesque (display) + Inter (teksts/UI/etiķetes).
-       Dekoratīvos fontus vārda "rast" morphingam main.js pieprasa atsevišķi un tikai tad,
-       kad "iespaida" sadaļa tuvojas ekrānam, tāpēc sākotnējā ielāde paliek viegla. -->
+  <!-- Bricolage Grotesque for headings, Inter for body text. -->
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Inter:wght@400;500;600&family=Lexend+Deca:wght@400..800&family=Karla:wght@400..800&display=swap" rel="stylesheet" />
 
   <script src="/js/viewport.js?v=7ff81bba2dff"></script>
@@ -144,8 +142,18 @@
   <link rel="stylesheet" href="/css/fonts.css?v=5016d729235a" />
   <link rel="stylesheet" href="/css/header-center.css?v=cf273eb23f8d" />
   <link rel="stylesheet" href="/css/hero-scrim.css?v=75054deeb6e4" />
-  <link rel="stylesheet" href="/css/work-grid.css?v=b967105209f4" />
+  <link rel="stylesheet" href="/css/hero-composition.css?v=0cdc882a1a22" />
+  <link rel="stylesheet" href="/css/studio-burst.css?v=2342167307bf" />
+  <link rel="stylesheet" href="/css/ajns-portfolio.css?v=920fbd3ffc57" />
   <link rel="stylesheet" href="/css/principles.css?v=0734aac78681" />
+  <link rel="stylesheet" href="/css/work-title.css?v=797e04e38099" />
+  <link rel="stylesheet" href="/css/buttons.css?v=db61ecc55d21" />
+  <link rel="stylesheet" href="/css/palette.css?v=d3ea35b0ae8b" />
+  <link rel="stylesheet" href="/css/services.css?v=83e5d3a78df8" />
+  <!-- copy/: the palette goes on before the first paint, so the original colours never flash -->
+  <link rel="stylesheet" href="/css/legal.css?v=177563756d7c" />
+  <link rel="stylesheet" href="/css/reviews.css?v=976e8452983e" />
+  <script src="/js/palette.js?v=8a8788ff858f"></script>
 
   <!-- Add 'js' hook ASAP so reveal initial-states only apply when JS can animate them out.
        Safety: if main.js never boots (blocked/failed), reveal content + drop the loader. -->
@@ -165,12 +173,6 @@
       }, 3000);
     })();
   </script>
-  <link rel="stylesheet" href="/css/buttons.css?v=db61ecc55d21" />
-  <link rel="stylesheet" href="/css/palette.css?v=d3ea35b0ae8b" />
-  <link rel="stylesheet" href="/css/reviews.css?v=976e8452983e" />
-  <script src="/js/palette.js?v=8a8788ff858f"></script>
-<link rel="stylesheet" href="/css/work-title.css?v=797e04e38099" />
-<link rel="stylesheet" href="/css/ajns-portfolio.css?v=920fbd3ffc57" />
 <link rel="canonical" href="https://www.raststudio.lv/en/" />
 </head>
 
@@ -181,12 +183,9 @@
 
   <!-- Fixed full-screen particle canvas: hero wave at rest, morphs to "rast" then the dot on scroll -->
   <canvas class="fx-canvas" id="heroCanvas" aria-hidden="true"></canvas>
+  <!-- Orange circle that the particles fall into and that grows out of the dot (JS-driven). -->
   <div class="fx-orb-ink" id="fxOrbInk" aria-hidden="true"></div>
   <div class="fx-orb" id="fxOrb" aria-hidden="true"></div>
-  <!-- Kling intro: the particle dot becomes this frame sequence (sphere falls, smoke, "rast" logo),
-       scrubbed by scroll in the #assembly stretch. main.js loads the frames after the page has
-       loaded, so they never compete with the first paint. -->
-  <canvas class="fx-seq" id="fxSeq" aria-hidden="true" data-src="/assets/intro/f%03d.webp" data-count="85"></canvas>
 
   <a class="skip-link" href="#main">Skip to content</a>
 
@@ -195,8 +194,9 @@
     <nav class="nav nav--start" aria-label="Main navigation">
       <a href="#services" data-cursor="hover">Services</a>
       <a href="#work" data-cursor="hover">Work</a>
-      <a href="/en/blogs" data-cursor="hover">Blog</a>
       <a href="#principles" data-cursor="hover">How we work</a>
+
+      <a href="/en/blogs" data-cursor="hover">Blog</a>
     </nav>
 
     <a href="#top" class="brand" data-cursor="hover" aria-label="rast - home">
@@ -209,7 +209,7 @@
         <a href="/" hreflang="lv" lang="lv" data-cursor="hover">LV</a>
         <span aria-current="true">EN</span>
       </div>
-      <a href="#contact" class="nav__cta magnetic js-open-form" data-cursor="hover"><span>Discuss your project</span></a>
+      <a href="#contact" class="nav__cta cta-button js-open-form" data-cursor="hover"><span class="cta-button__label">Discuss your project</span><span class="cta-button__spacer" aria-hidden="true">Discuss your project</span><span class="cta-button__arrow" aria-hidden="true"><svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg></span></a>
     </div>
 
     <button class="nav__toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
@@ -220,11 +220,12 @@
   <!-- ============ MOBILE MENU ============ -->
   <div class="menu" id="menu" aria-hidden="true" inert data-lenis-prevent>
     <nav class="menu__nav" aria-label="Mobile navigation">
-      <a href="#work"><span class="menu__idx">01</span> Work</a>
-      <a href="/en/blogs"><span class="menu__idx">02</span> Blog</a>
-      <a href="#services">Services</a>
+      <a href="#services"><span class="menu__idx">01</span> Services</a>
+      <a href="#work"><span class="menu__idx">02</span> Work</a>
       <a href="#principles"><span class="menu__idx">03</span> How we work</a>
-      <a href="#contact"><span class="menu__idx">04</span> Contact</a>
+
+      <a href="/en/blogs"><span class="menu__idx">04</span> Blog</a>
+      <a href="#contact"><span class="menu__idx">05</span> Contact</a>
     </nav>
     <div class="lang" aria-label="Language">
       <a href="/" hreflang="lv" lang="lv">LV</a>
@@ -240,143 +241,143 @@
     <span id="top"></span>
 
     <!-- ============ HERO ============ -->
-    <section class="hero" id="hero">
+    <section class="hero hero--solutions" id="hero">
 
       <div class="hero__inner">
         <p class="eyebrow hero__eyebrow" data-reveal>
-          <span class="dot"></span> Web design &amp; development studio
+          Website development, software and digital marketing
         </p>
 
         <h1 class="hero__title">
-          <span class="line"><span>Websites people</span></span>
-          <span class="line"><span>remember<i class="accent">.</i></span></span>
+          <span class="line hero__word hero__word--1"><span>We build</span></span>
+          <span class="line hero__word hero__word--2"><span class="accent">digital</span></span>
+          <span class="line hero__word hero__word--3"><span>solutions</span></span>
+          <span class="hero__lead">
+            <span class="line"><span>from digital marketing</span></span>
+            <span class="line"><span>and website development</span></span>
+            <span class="line"><span>to custom software.</span></span>
+          </span>
         </h1>
 
-        <p class="hero__sub" data-reveal>We design and build websites that reflect your business, explain what you offer and make it easy to get in touch or buy.</p>
-
-        <div class="hero__actions" data-reveal>
-          <button type="button" class="btn btn--solid magnetic js-open-form" data-cursor="hover"><span>Discuss your project</span> <i class="btn__arrow">→</i></button>
-          <a href="#work" class="btn btn--ghost magnetic" data-cursor="hover"><span>See our work</span></a>
+        <div class="hero__note" data-reveal>
+          <p>Every business has its own goals and challenges, whether it's a small company or a big brand.</p>
         </div>
       </div>
 
     </section>
 
-    <!-- ============ INTRO VIDEO STRETCH - empty scroll room; the fixed #fxVideo plays over it ============ -->
+    <!-- ============ GATHER STRETCH - short scroll room while the particles stream into the dot ============ -->
     <section class="assembly" id="assembly" aria-hidden="true"></section>
 
-    <!-- ============ STUDIO / MANIFESTO (word reveal) ============ -->
-    <section class="studio section--panel" id="studio">
-      <div class="container">
-        <div class="studio__grid">
-          <h2 class="studio__statement" data-split>Understand first.<br>Then <em>create.</em></h2>
-          <div class="studio__aside">
-            <span class="studio__rule" aria-hidden="true"></span>
-            <p class="studio__lead" data-reveal>We're rast, a small design and development studio in Latvia. We build websites, online stores and digital tools for businesses.</p>
-          </div>
-        </div>
+    <!-- ============ STUDIO (the orange dot tears open, the questions unfold out of it) ============
+         Drawn by /js/studio-burst.js; without JS / reduced motion the questions are a static block. -->
+    <section class="burst section--panel" id="studio" data-burst-at="0" aria-labelledby="burstTitle">
+      <canvas class="burst__fx" aria-hidden="true"></canvas>
+      <div class="burst__stage">
+        <h2 class="burst__title" id="burstTitle">Do any of these sound familiar?</h2>
+        <ul class="burst__qs">
+          <li class="bq bq--1"><span class="bq__t">No website<span class="accent">?</span></span></li>
+          <li class="bq bq--1"><span class="bq__t">Outdated website<span class="accent">?</span></span></li>
+          <li class="bq bq--2"><span class="bq__t">Still running on spreadsheets?</span></li>
+          <li class="bq bq--2"><span class="bq__t">Orders lost in message threads?</span></li>
+          <li class="bq bq--2"><span class="bq__t">Entering the same data in several places?</span></li>
+          <li class="bq bq--2"><span class="bq__t">Off-the-shelf software doesn't fit your work?</span></li>
+          <li class="bq bq--2"><span class="bq__t">Business growing, system can't keep up?</span></li>
+          <li class="bq bq--3"><span class="bq__t">Still arranging bookings by phone?</span></li>
+          <li class="bq bq--3"><span class="bq__t">Reports take half a day?</span></li>
+          <li class="bq bq--3"><span class="bq__t">Customers leave before checking out?</span></li>
+          <li class="bq bq--3"><span class="bq__t">Not sure which jobs are running late?</span></li>
+          <li class="bq bq--3"><span class="bq__t">Different numbers in every spreadsheet?</span></li>
+          <li class="bq bq--3"><span class="bq__t">Making documents from scratch for every client?</span></li>
+          <li class="bq bq--4"><span class="bq__t">Still adding up work hours by hand?</span></li>
+          <li class="bq bq--4"><span class="bq__t">Still calculating quotes by hand?</span></li>
+          <li class="bq bq--4"><span class="bq__t">Sending client reminders yourself?</span></li>
+          <li class="bq bq--4"><span class="bq__t">Customers calling to ask about their order?</span></li>
+          <li class="bq bq--4"><span class="bq__t">Website no longer reflects your business?</span></li>
+          <li class="bq bq--4"><span class="bq__t">Waiting weeks for website changes?</span></li>
+        </ul>
       </div>
     </section>
 
     <!-- ============ SERVICES ============ -->
-    <section class="svc section--panel" id="services">
+    <section class="svc svc--catalogue section--panel" id="services">
       <div class="container">
         <div class="svc__pin">
         <header class="section-head">
-          <h2 class="section-title" data-reveal>What does your business need next?</h2>
+          <h2 class="section-title" data-reveal>What we can build.</h2>
         </header>
 
         <div class="svc__deck">
           <article class="svc__card">
-            <header class="svc__card-bar">
-              <h3 class="svc__title">Websites</h3>
-              <span class="svc__bar-mark" aria-hidden="true"></span>
-            </header>
             <div class="svc__card-main">
-              <div>
-                <p class="svc__lead">From content to a working website.</p>
-                <p class="svc__desc">We plan the content structure, create the design and build your website. We check how it works on computers and phones, then publish it. We agree on the pages, contact options and other features to suit your project.</p>
+              <div class="svc__heading">
+                <h3 class="svc__title svc__lead">Websites</h3>
               </div>
               <div class="svc__card-aside">
+                <p class="svc__desc">We plan the content structure, create the design and build your website. We check how it works and how easy it is to use on a computer and a phone, then publish it. We agree with you on the number of pages, contact options and other features.</p>
                 <div class="svc__fit">
                   <span class="svc__fit-tag">A good fit if:</span>
                   <ul class="svc__fit-list">
-                    <li>you're creating your first website</li>
+                    <li>your business needs its first website</li>
                     <li>you're launching a new service</li>
-                    <li>you need a page for an advertising campaign</li>
+                    <li>you need a separate page for an advertising campaign</li>
                   </ul>
                 </div>
-                <a class="svc__card-link" href="/en/web-development" data-cursor="hover">Explore website development <i>→</i></a>
               </div>
             </div>
           </article>
 
           <article class="svc__card">
-            <header class="svc__card-bar">
-              <h3 class="svc__title">Website redesign</h3>
-              <span class="svc__bar-mark" aria-hidden="true"></span>
-            </header>
             <div class="svc__card-main">
-              <div>
-                <p class="svc__lead">Bring your website up to date with your business.</p>
-                <p class="svc__desc">We review what's worth keeping and what gets in the way, then rebuild the design and structure. Your existing content, web address and search visibility are part of the plan from the start.</p>
+              <div class="svc__heading">
+                <h3 class="svc__title svc__lead">Website redesign</h3>
               </div>
               <div class="svc__card-aside">
+                <p class="svc__desc">We assess what in your current website is worth keeping and what gets in the way. We refresh the design, organise the content and make it easier to get in touch. When moving a website, we also take care of page addresses and visibility in Google search.</p>
                 <div class="svc__fit">
                   <span class="svc__fit-tag">A good fit if:</span>
                   <ul class="svc__fit-list">
                     <li>your website no longer reflects your business</li>
                     <li>important information is hard to find</li>
-                    <li>the site is slow or awkward on a phone</li>
+                    <li>the site loads slowly or is awkward to use on a phone</li>
                   </ul>
                 </div>
-                <a class="svc__card-link js-open-form" href="#contact" data-cursor="hover">Discuss your project <i>→</i></a>
               </div>
             </div>
           </article>
 
           <article class="svc__card">
-            <header class="svc__card-bar">
-              <h3 class="svc__title">Online stores</h3>
-              <span class="svc__bar-mark" aria-hidden="true"></span>
-            </header>
             <div class="svc__card-main">
-              <div>
-                <p class="svc__lead">Make it easier to find a product and place an order.</p>
-                <p class="svc__desc">We build stores with product management, payments and delivery options. We work through the details of browsing and buying, as well as how you'll manage the store once it's live.</p>
+              <div class="svc__heading">
+                <h3 class="svc__title svc__lead">Online stores</h3>
               </div>
               <div class="svc__card-aside">
+                <p class="svc__desc">We build a store with product management, payments and delivery options. We think through the buyer's journey and how you'll add products and process orders day to day.</p>
                 <div class="svc__fit">
                   <span class="svc__fit-tag">A good fit if:</span>
                   <ul class="svc__fit-list">
-                    <li>you're ready to start selling online</li>
-                    <li>your current store has become difficult to use</li>
+                    <li>you want to start selling online</li>
+                    <li>your current store is hard to shop in or to manage orders in</li>
                   </ul>
                 </div>
-                <a class="svc__card-link js-open-form" href="#contact" data-cursor="hover">Discuss your project <i>→</i></a>
               </div>
             </div>
           </article>
 
           <article class="svc__card">
-            <header class="svc__card-bar">
-              <h3 class="svc__title">Business tools &amp; systems</h3>
-              <span class="svc__bar-mark" aria-hidden="true"></span>
-            </header>
             <div class="svc__card-main">
-              <div>
-                <p class="svc__lead">Put the work scattered across spreadsheets in one place.</p>
-                <p class="svc__desc">Booking systems, client portals and internal tools built around how your business works. We connect the steps that currently mean copying information, chasing updates or doing the same task twice.</p>
+              <div class="svc__heading">
+                <h3 class="svc__title svc__lead">Systems and tools for your business</h3>
               </div>
               <div class="svc__card-aside">
+                <p class="svc__desc">We build booking systems, client portals, record-keeping tools and other solutions for your everyday work. We bring the information and tasks you currently manage in several places together in one.</p>
                 <div class="svc__fit">
                   <span class="svc__fit-tag">A good fit if:</span>
                   <ul class="svc__fit-list">
-                    <li>manual tasks take up too much time</li>
-                    <li>your process no longer fits the tools you use</li>
+                    <li>you keep re-entering the same data</li>
+                    <li>off-the-shelf software doesn't match how you work</li>
                   </ul>
                 </div>
-                <a class="svc__card-link js-open-form" href="#contact" data-cursor="hover">Discuss your project <i>→</i></a>
               </div>
             </div>
           </article>
@@ -384,22 +385,22 @@
         </div>
 
         <div class="svc__extra">
-          <p class="svc__extra-label" data-reveal>Alongside your website</p>
+          <p class="svc__extra-label" data-reveal>+ Alongside your website</p>
           <div class="svc__extra-grid">
             <div class="svc__mini" data-reveal>
               <span class="svc__mini-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21" stroke-linecap="round"/></svg></span>
-              <h3 class="svc__mini-title">Search visibility</h3>
-              <p class="svc__mini-desc">Page structure, headings and descriptions that help search engines understand your website and the services you offer.</p>
+              <h3 class="svc__mini-title">Visibility in Google search (SEO)</h3>
+              <p class="svc__mini-desc">We organise your website's structure, content and technical side so search engines understand what you offer and who it's for.</p>
             </div>
             <div class="svc__mini" data-reveal>
               <span class="svc__mini-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="9" cy="9" r="5"/><circle cx="15" cy="9" r="5"/><circle cx="12" cy="14.5" r="5"/></svg></span>
-              <h3 class="svc__mini-title">Logo &amp; visual identity</h3>
-              <p class="svc__mini-desc">A logo, colours and a visual style to use across your new website and the rest of your business.</p>
+              <h3 class="svc__mini-title">Logo and visual identity</h3>
+              <p class="svc__mini-desc">We create a logo and choose the colours and fonts that help people recognise your business. The visual identity can be developed together with your website.</p>
             </div>
             <div class="svc__mini" data-reveal>
               <span class="svc__mini-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.4"/><line x1="5.6" y1="5.6" x2="9.6" y2="9.6"/><line x1="18.4" y1="5.6" x2="14.4" y2="9.6"/><line x1="18.4" y1="18.4" x2="14.4" y2="14.4"/><line x1="5.6" y1="18.4" x2="9.6" y2="14.4"/></svg></span>
-              <h3 class="svc__mini-title">Care &amp; support</h3>
-              <p class="svc__mini-desc">A monthly plan for updates, security, backups and small changes, with someone to contact when you need help.</p>
+              <h3 class="svc__mini-title">Care and support</h3>
+              <p class="svc__mini-desc">After your website goes live, we help with changes and technical maintenance. We agree on a monthly plan and the work it includes.</p>
             </div>
           </div>
         </div>
@@ -461,38 +462,26 @@
       </div>
     </section>
 
-    <!-- ============ FAQ ============ -->
-    <section class="faq" id="faq">
+    <section class="reviews section--panel" id="reviews" aria-labelledby="reviewsTitle">
       <div class="container">
         <header class="section-head">
-          <h2 class="section-title" data-reveal>Before we begin.</h2>
+          <h2 class="section-title" id="reviewsTitle">What our clients say<span class="accent">.</span></h2>
+          <div class="reviews__google">
+            <p class="reviews__rating" aria-label="Google rating: 5 out of 5">5.0 <span>/ 5 Google</span></p>
+            <a href="https://share.google/mvYDVe4sqiFC3kHrw" target="_blank" rel="noopener">See Google reviews ↗</a>
+          </div>
         </header>
-        <div class="faq__list">
-          <details class="faq__item" name="faq" data-reveal>
-            <summary class="faq__q"><span>How much will my website cost?</span><i class="faq__mark" aria-hidden="true"></i></summary>
-            <p class="faq__a">The simplest websites start from €400. The price depends on the pages, content and features your project needs. After a conversation and some research, we prepare a no-obligation quote with the scope and price set out before work begins.</p>
-          </details>
-          <details class="faq__item" name="faq" data-reveal>
-            <summary class="faq__q"><span>How long does a project take?</span><i class="faq__mark" aria-hidden="true"></i></summary>
-            <p class="faq__a">A simple website can be ready in a few days; larger projects take longer. We agree on a timeline once we've worked through the scope, so you know what to expect before we begin.</p>
-          </details>
-          <details class="faq__item" name="faq" data-reveal>
-            <summary class="faq__q"><span>Do I need all my content ready?</span><i class="faq__mark" aria-hidden="true"></i></summary>
-            <p class="faq__a">For our first conversation, tell us what your business does and what you'd like to achieve. Share a link to your current website and any text or images you already have. If you need help preparing the content, we can work on it with you.</p>
-          </details>
-          <details class="faq__item" name="faq" data-reveal>
-            <summary class="faq__q"><span>Can you work with my existing website?</span><i class="faq__mark" aria-hidden="true"></i></summary>
-            <p class="faq__a">Yes. We look at the content, design and structure together, then decide what to keep and what to change. We can rebuild the site at your existing web address and plan the move with search visibility in mind.</p>
-          </details>
-          <details class="faq__item" name="faq" data-reveal>
-            <summary class="faq__q"><span>What happens after launch?</span><i class="faq__mark" aria-hidden="true"></i></summary>
-            <p class="faq__a">The first month of support is included. We check the site, fix errors and answer your questions. After that, a monthly care plan is available for updates, security, backups and small changes.</p>
-          </details>
-          <details class="faq__item" name="faq" data-reveal>
-            <summary class="faq__q"><span>What happens when I send an enquiry?</span><i class="faq__mark" aria-hidden="true"></i></summary>
-            <p class="faq__a">We'll reply within one business day. We'll discuss what you need and ask for any details that help us understand the project. From there, we can prepare a no-obligation quote. You don't need a finished brief to get in touch.</p>
-          </details>
-        </div>
+        <figure class="reviews__item">
+          <blockquote class="reviews__quote">
+            <p>“I'm happy with the result and glad I agreed to work together.”</p>
+          </blockquote>
+          <figcaption class="reviews__person">
+            <strong>Client review</strong>
+            <span>From an email exchange · translated from Latvian</span>
+          </figcaption>
+        </figure>
+<figure class="reviews__item"><blockquote class="reviews__quote reviews__quote--full"><p>“Fast, beautiful and stylish. The website for the electric vehicle service in the Rundāle Palace garden has a completely fresh, dynamic yet simple look. Thank you! Highly recommended!”</p></blockquote><figcaption class="reviews__person"><strong>Rundāles tour</strong><a href="https://www.rundalestour.lv/" target="_blank" rel="noopener">rundalestour.lv ↗</a><span>Translated from Latvian</span></figcaption></figure>
+<figure class="reviews__item"><blockquote class="reviews__quote reviews__quote--full"><p>“We are very happy with our collaboration! A volunteer time tracking and motivation system was developed for our association, “Mums pieder pasaule”. It is convenient, clear and easy to use. Young people enjoy following their hours, levels and progress - this has significantly increased their motivation to volunteer. The developer was responsive, suggested useful ideas we had not thought of, and professionally found solutions to our needs. Special thanks to Raivis! We wholeheartedly recommend him!”</p></blockquote><figcaption class="reviews__person"><strong>Association “Mums pieder pasaule”</strong><span>Volunteer management system · translated from Latvian</span></figcaption></figure>
       </div>
     </section>
 
@@ -533,8 +522,41 @@
       </div>
     </section>
 
-<section class="reviews section--panel" id="reviews" aria-labelledby="reviewsTitle"><div class="container"><header class="section-head"><h2 class="section-title" id="reviewsTitle">What our clients say<span class="accent">.</span></h2></header><figure class="reviews__item"><blockquote class="reviews__quote reviews__quote--full"><p>“Fast, beautiful and stylish. The website for the electric vehicle service in the Rundāle Palace garden has a completely fresh, dynamic yet simple look. Thank you! Highly recommended!”</p></blockquote><figcaption class="reviews__person"><strong>Rundāles tour</strong><a href="https://www.rundalestour.lv/" target="_blank" rel="noopener">rundalestour.lv ↗</a><span>Translated from Latvian</span></figcaption></figure>
-<figure class="reviews__item"><blockquote class="reviews__quote reviews__quote--full"><p>“We are very happy with our collaboration! A volunteer time tracking and motivation system was developed for our association, “Mums pieder pasaule”. It is convenient, clear and easy to use. Young people enjoy following their hours, levels and progress — this has significantly increased their motivation to volunteer. The developer was responsive, suggested useful ideas we had not thought of, and professionally found solutions to our needs. Special thanks to Raivis! We wholeheartedly recommend him!”</p></blockquote><figcaption class="reviews__person"><strong>Association “Mums pieder pasaule”</strong><span>Volunteer management system</span><span>Translated from Latvian</span></figcaption></figure></div></section>
+    <!-- ============ FAQ ============ -->
+    <section class="faq" id="faq">
+      <div class="container">
+        <header class="section-head">
+          <h2 class="section-title" data-reveal>Before we begin.</h2>
+        </header>
+        <div class="faq__list">
+          <details class="faq__item" name="faq" data-reveal>
+            <summary class="faq__q"><span>How much will my website cost?</span><i class="faq__mark" aria-hidden="true"></i></summary>
+            <p class="faq__a">The simplest websites start from €400. The price depends on the pages, content and features your project needs. After a conversation and some research, we prepare a no-obligation quote with the scope and price set out before work begins.</p>
+          </details>
+          <details class="faq__item" name="faq" data-reveal>
+            <summary class="faq__q"><span>How long does a project take?</span><i class="faq__mark" aria-hidden="true"></i></summary>
+            <p class="faq__a">A simple website can be ready in a few days; larger projects take longer. We agree on a timeline once we've worked through the scope, so you know what to expect before we begin.</p>
+          </details>
+          <details class="faq__item" name="faq" data-reveal>
+            <summary class="faq__q"><span>Do I need all my content ready?</span><i class="faq__mark" aria-hidden="true"></i></summary>
+            <p class="faq__a">For our first conversation, tell us what your business does and what you'd like to achieve. Share a link to your current website and any text or images you already have. If you need help preparing the content, we can work on it with you.</p>
+          </details>
+          <details class="faq__item" name="faq" data-reveal>
+            <summary class="faq__q"><span>Can you work with my existing website?</span><i class="faq__mark" aria-hidden="true"></i></summary>
+            <p class="faq__a">Yes. We look at the content, design and structure together, then decide what to keep and what to change. We can rebuild the site at your existing web address and plan the move with search visibility in mind.</p>
+          </details>
+          <details class="faq__item" name="faq" data-reveal>
+            <summary class="faq__q"><span>What happens after launch?</span><i class="faq__mark" aria-hidden="true"></i></summary>
+            <p class="faq__a">The first month of support is included. We check the site, fix errors and answer your questions. After that, a monthly care plan is available for updates, security, backups and small changes.</p>
+          </details>
+          <details class="faq__item" name="faq" data-reveal>
+            <summary class="faq__q"><span>What happens when I send an enquiry?</span><i class="faq__mark" aria-hidden="true"></i></summary>
+            <p class="faq__a">We'll reply within one business day. We'll discuss what you need and ask for any details that help us understand the project. From there, we can prepare a no-obligation quote. You don't need a finished brief to get in touch.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
     <!-- ============ CTA ============ -->
     <section class="cta" id="contact">
       <div class="container">
@@ -543,9 +565,9 @@
           <span class="line"><span>with your</span></span>
           <span class="line"><span>idea<i class="accent">.</i></span></span>
         </h2>
-        <p class="cta__lead" data-reveal>A new website, an old one you've outgrown or an idea you're still working out. Send us a few lines and we'll reply within one business day.</p>
+        <p class="cta__lead" data-reveal>Tell us what you'd like to build or change. We'll reply within one business day and talk through a possible solution. No-obligation quote.</p>
         <div class="cta__actions" data-reveal>
-          <button type="button" class="btn btn--solid btn--lg magnetic js-open-form" data-cursor="hover"><span>Discuss your project</span> <i class="btn__arrow">→</i></button>
+          <a href="#contact" class="btn btn--solid btn--lg cta-button js-open-form" data-cursor="hover"><span class="cta-button__label">Discuss your project <i aria-hidden="true">→</i></span><span class="cta-button__spacer" aria-hidden="true">Discuss your project <i aria-hidden="true">→</i></span><span class="cta-button__arrow" aria-hidden="true"><svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg></span></a>
           <a href="mailto:hello@raststudio.lv" class="cta__email" data-cursor="hover">hello@raststudio.lv</a>
         </div>
       </div>
@@ -567,15 +589,17 @@
         <div class="footer__col">
           <span class="footer__heading">Explore</span>
           <a href="/en/web-development" data-cursor="hover">Website development</a>
+          <a href="#services" data-cursor="hover">Services</a>
           <a href="#work" data-cursor="hover">Work</a>
-          <a href="/en/blogs" data-cursor="hover">Blog</a>
+          <a href="#reviews" data-cursor="hover">Reviews</a>
           <a href="#principles" data-cursor="hover">How we work</a>
+
           <a href="#contact" data-cursor="hover">Contact</a>
         </div>
         <div class="footer__col">
           <span class="footer__heading">Get in touch</span>
           <a href="mailto:hello@raststudio.lv" data-cursor="hover">hello@raststudio.lv</a>
-          <span class="footer__muted">Based in Latvia. Working remotely.</span>
+          <span class="footer__muted">Latvia · working remotely</span>
         </div>
         <div class="footer__col">
           <span class="footer__heading">Follow us</span>
@@ -646,8 +670,8 @@
               <li class="cselect__opt" role="option" data-value="Websites">A new website</li>
               <li class="cselect__opt" role="option" data-value="Website redesign">Website redesign</li>
               <li class="cselect__opt" role="option" data-value="Online stores">Online store</li>
-              <li class="cselect__opt" role="option" data-value="Business tools &amp; systems">Business tool or system</li>
-              <li class="cselect__opt" role="option" data-value="Other / not sure yet">I'm not sure yet</li>
+              <li class="cselect__opt" role="option" data-value="Systems and tools for your business">Systems and tools for your business</li>
+              <li class="cselect__opt" role="option" data-value="Other / not sure yet">I'm not sure yet / other question</li>
             </ul>
             <input type="hidden" name="Pakalpojums" id="fService" value="" />
           </div>
@@ -655,12 +679,12 @@
 
         <div class="form__field">
           <label class="form__label" for="fMsg">About your project</label>
-          <textarea class="form__textarea" id="fMsg" name="message" required placeholder="What does your business do, and what would you like to change? Add a link to your current website if you have one."></textarea>
+          <textarea class="form__textarea" id="fMsg" name="message" required placeholder="What would you like to build or change? If you already have a website, send the link. You can also mention a deadline and budget if you know them."></textarea>
         </div>
 
-        <p class="form__privacy" id="formPrivacy">We use your name, email and message to respond to your enquiry and discuss your project. Web3Forms processes the form. Read our <a href="/en/privatums" target="_blank" rel="noopener">privacy policy</a>.</p>
+        <p class="form__privacy" id="formPrivacy">We use your name, email and message to review your enquiry and get in touch about your project. Web3Forms processes the form. More in our <a href="/en/privatums" target="_blank" rel="noopener">privacy policy</a>.</p>
 
-        <button type="submit" class="btn btn--solid form__submit"><span>Send enquiry</span> <i class="btn__arrow">→</i></button>
+        <button type="submit" class="btn btn--solid form__submit"><span>Send message</span> <i class="btn__arrow">→</i></button>
         <p class="form__status" role="status" aria-live="polite"></p>
       </form>
     </div>
@@ -674,6 +698,7 @@
   <script src="/js/main.js?v=b103c85b840e"></script>
   <script src="/js/principles-flip.js?v=f3e90e7e2fec"></script>
   <script src="/js/header-center.js?v=b11c5d79d130"></script>
+  <script src="/js/studio-burst.js?v=a7fa78f3b512"></script>
   <script src="/js/tab-title.js?v=d77450d2b0f2"></script>
 </body>
 </html>

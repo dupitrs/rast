@@ -21,6 +21,8 @@
   line-height: 1.06;
   white-space: nowrap;
 }
+/* "What we can build." is a touch wider than "Ko varam izveidot." at the same size */
+html[lang="en"] #services.svc--catalogue .section-title { font-size: 10.8cqw; }
 
 .svc--catalogue .svc__deck { --deck-top: clamp(20px, calc(var(--svh1, 1vh) * 3), 40px); }
 
